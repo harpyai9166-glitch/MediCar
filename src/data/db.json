@@ -1,0 +1,370 @@
+{
+  "hospitals": [
+    {
+      "id": "1",
+      "name": "Solanki Hospital",
+      "location": "Alwar, Rajasthan",
+      "state": "Rajasthan",
+      "city": "Alwar",
+      "category": "Private",
+      "rating": 4.7,
+      "reviews": 120,
+      "type": "Multispeciality",
+      "consultationFee": 500
+    },
+    {
+      "id": "2",
+      "name": "Government Hospital Alwar",
+      "location": "Alwar, Rajasthan",
+      "state": "Rajasthan",
+      "city": "Alwar",
+      "category": "Government",
+      "rating": 4.4,
+      "reviews": 250,
+      "type": "Government Hospital",
+      "consultationFee": 0
+    },
+    {
+      "id": "3",
+      "name": "CityCare Multispeciality Hospital",
+      "location": "Jaipur, Rajasthan",
+      "state": "Rajasthan",
+      "city": "Jaipur",
+      "category": "Private",
+      "rating": 4.8,
+      "reviews": 245,
+      "type": "Multispeciality",
+      "consultationFee": 500
+    },
+    {
+      "id": "4",
+      "name": "Government Hospital Jaipur",
+      "location": "Jaipur, Rajasthan",
+      "state": "Rajasthan",
+      "city": "Jaipur",
+      "category": "Government",
+      "rating": 4.5,
+      "reviews": 300,
+      "type": "Government Hospital",
+      "consultationFee": 0
+    },
+    {
+      "id": "5",
+      "name": "Apollo Health Center",
+      "location": "Jaipur, Rajasthan",
+      "state": "Rajasthan",
+      "city": "Jaipur",
+      "category": "Private",
+      "rating": 4.7,
+      "reviews": 189,
+      "type": "Multispeciality",
+      "consultationFee": 600
+    },
+    {
+      "id": "6",
+      "name": "Lok Nayak Hospital",
+      "location": "Delhi Gate, New Delhi",
+      "state": "Delhi",
+      "city": "Delhi",
+      "category": "Government",
+      "rating": 4.5,
+      "reviews": 500,
+      "type": "Government Hospital",
+      "consultationFee": 0
+    },
+    {
+      "id": "7",
+      "name": "Guru Teg Bahadur Hospital",
+      "location": "Dilshad Garden, Delhi",
+      "state": "Delhi",
+      "city": "Delhi",
+      "category": "Government",
+      "rating": 4.6,
+      "reviews": 450,
+      "type": "Government Hospital",
+      "consultationFee": 0
+    },
+    {
+      "id": "8",
+      "name": "Indira Gandhi Hospital",
+      "location": "Dwarka, New Delhi",
+      "state": "Delhi",
+      "city": "Delhi",
+      "category": "Government",
+      "rating": 4.5,
+      "reviews": 380,
+      "type": "Government Hospital",
+      "consultationFee": 0
+    },
+    {
+      "id": "9",
+      "name": "Fortis Hospital Shalimar Bagh",
+      "location": "Shalimar Bagh, Delhi",
+      "state": "Delhi",
+      "city": "Delhi",
+      "category": "Private",
+      "rating": 4.7,
+      "reviews": 620,
+      "type": "Multispeciality",
+      "consultationFee": 800
+    },
+    {
+      "id": "10",
+      "name": "MAX Hospital Shalimar Bagh",
+      "location": "Shalimar Bagh, Delhi",
+      "state": "Delhi",
+      "city": "Delhi",
+      "category": "Private",
+      "rating": 4.8,
+      "reviews": 710,
+      "type": "Multispeciality",
+      "consultationFee": 900
+    },
+    {
+      "id": "11",
+      "name": "Batra Hospital and Medical Research Centre",
+      "location": "Tughlakabad, Delhi",
+      "state": "Delhi",
+      "city": "Delhi",
+      "category": "Private",
+      "rating": 4.6,
+      "reviews": 430,
+      "type": "Multispeciality",
+      "consultationFee": 750
+    }
+  ],
+  "doctors": [
+    {
+      "id": "1",
+      "name": "Dr. Raj Sharma",
+      "specialty": "Cardiologist",
+      "experience": 15,
+      "hospital": "CityCare Multispeciality Hospital",
+      "rating": 4.9,
+      "consultationFee": 800
+    },
+    {
+      "id": "2",
+      "name": "Dr. Priya Mehta",
+      "specialty": "Neurologist",
+      "experience": 12,
+      "hospital": "Apollo Health Center",
+      "rating": 4.8,
+      "consultationFee": 700
+    },
+    {
+      "id": "3",
+      "name": "Dr. Amit Solanki",
+      "specialty": "Cardiologist",
+      "experience": 14,
+      "hospital": "Solanki Hospital",
+      "rating": 4.8,
+      "consultationFee": 600
+    },
+    {
+      "id": "4",
+      "name": "Dr. Neha Sharma",
+      "specialty": "Gynecologist",
+      "experience": 10,
+      "hospital": "Solanki Hospital",
+      "rating": 4.7,
+      "consultationFee": 500
+    },
+    {
+      "id": "5",
+      "name": "Dr. Vikram Singh",
+      "specialty": "Orthopedic",
+      "experience": 16,
+      "hospital": "Government Hospital Alwar",
+      "rating": 4.6,
+      "consultationFee": 0
+    },
+    {
+      "id": "6",
+      "name": "Dr. Pooja Verma",
+      "specialty": "General Physician",
+      "experience": 11,
+      "hospital": "Government Hospital Alwar",
+      "rating": 4.5,
+      "consultationFee": 0
+    },
+    {
+      "id": "7",
+      "name": "Dr. Anil Gupta",
+      "specialty": "General Physician",
+      "experience": 13,
+      "hospital": "Government Hospital Jaipur",
+      "rating": 4.6,
+      "consultationFee": 0
+    },
+    {
+      "id": "8",
+      "name": "Dr. Riya Kapoor",
+      "specialty": "Pediatrician",
+      "experience": 9,
+      "hospital": "Government Hospital Jaipur",
+      "rating": 4.5,
+      "consultationFee": 0
+    },
+    {
+      "id": "9",
+      "name": "Dr. Amit Sharma",
+      "specialty": "Cardiologist",
+      "experience": 14,
+      "hospital": "Lok Nayak Hospital",
+      "rating": 4.8,
+      "consultationFee": 0
+    },
+    {
+      "id": "10",
+      "name": "Dr. Neha Verma",
+      "specialty": "Neurologist",
+      "experience": 11,
+      "hospital": "Lok Nayak Hospital",
+      "rating": 4.7,
+      "consultationFee": 0
+    },
+    {
+      "id": "11",
+      "name": "Dr. Rahul Mehta",
+      "specialty": "Orthopedic",
+      "experience": 16,
+      "hospital": "Guru Teg Bahadur Hospital",
+      "rating": 4.8,
+      "consultationFee": 0
+    },
+    {
+      "id": "12",
+      "name": "Dr. Pooja Singh",
+      "specialty": "Gynecologist",
+      "experience": 10,
+      "hospital": "Indira Gandhi Hospital",
+      "rating": 4.6,
+      "consultationFee": 0
+    },
+    {
+      "id": "13",
+      "name": "Dr. Arjun Kapoor",
+      "specialty": "Cardiologist",
+      "experience": 18,
+      "hospital": "Fortis Hospital Shalimar Bagh",
+      "rating": 4.9,
+      "consultationFee": 800
+    },
+    {
+      "id": "14",
+      "name": "Dr. Simran Kaur",
+      "specialty": "Dermatologist",
+      "experience": 9,
+      "hospital": "Fortis Hospital Shalimar Bagh",
+      "rating": 4.7,
+      "consultationFee": 700
+    },
+    {
+      "id": "15",
+      "name": "Dr. Vikram Malhotra",
+      "specialty": "Neurosurgeon",
+      "experience": 20,
+      "hospital": "MAX Hospital Shalimar Bagh",
+      "rating": 4.9,
+      "consultationFee": 1000
+    },
+    {
+      "id": "16",
+      "name": "Dr. Riya Gupta",
+      "specialty": "Pediatrician",
+      "experience": 8,
+      "hospital": "Batra Hospital and Medical Research Centre",
+      "rating": 4.7,
+      "consultationFee": 650
+    }
+  ],
+  "appointments": [
+    {
+      "name": "Kushal Kumar",
+      "email": "harpyai9166@gmail.com",
+      "phone": "08619618732",
+      "hospital": "CityCare Multispeciality Hospital",
+      "doctor": "Dr. Raj Sharma",
+      "date": "2026-08-23",
+      "message": "kidney",
+      "id": "YoiobxVjCM4"
+    },
+    {
+      "name": "Kushal Kumar",
+      "email": "harpyai9166@gmail.com",
+      "phone": "08619618732",
+      "hospital": "CityCare Multispeciality Hospital",
+      "doctor": "Dr. Raj Sharma",
+      "date": "2026-08-26",
+      "message": "wdjwjwbhqw",
+      "id": "_C-xy0Inawg"
+    },
+    {
+      "name": "aman",
+      "email": "aman@gmail.com",
+      "phone": "8005547841",
+      "hospital": "Lok Nayak Hospital",
+      "doctor": "Dr. Amit Sharma",
+      "date": "2026-08-26",
+      "message": "blood checek",
+      "id": "0SX2367u7mI"
+    },
+    {
+      "name": "akshay kumar ",
+      "email": "akshay@gmail.com",
+      "phone": "8005566771",
+      "hospital": "Indira Gandhi Hospital",
+      "doctor": "Dr. Pooja Singh",
+      "date": "2026-08-26",
+      "message": "suger",
+      "id": "yV7eH3U0eJI"
+    },
+    {
+      "name": "harshit ",
+      "email": "harshit@gmail.com",
+      "phone": "74234238743",
+      "hospital": "Solanki Hospital",
+      "doctor": "Dr. Neha Sharma",
+      "date": "2026-09-01",
+      "message": "back pain",
+      "id": "9luz0wIIheM"
+    }
+  ],
+  "registrations": [
+    {
+      "businessName": "wikipidia",
+      "email": "harpyai9166@gmail.com",
+      "password": "123456",
+      "mobile": "8619618732",
+      "role": "Hospital",
+      "location": "alwar",
+      "website": "",
+      "createdAt": "2026-08-26T10:03:44.390Z",
+      "id": "7QfdMkQ6gHY"
+    },
+    {
+      "businessName": "wikipidia",
+      "email": "kushalalw86@gmail.com",
+      "password": "123456",
+      "mobile": "8619618732",
+      "role": "Clinic",
+      "location": "alwar",
+      "website": "",
+      "createdAt": "2026-08-26T10:08:25.347Z",
+      "id": "4b6ieC1nFq4"
+    },
+    {
+      "businessName": "wikipidia",
+      "email": "mohitsainii2007@gmail.com",
+      "password": "password007",
+      "mobile": "8619618732",
+      "role": "Clinic",
+      "location": "madarcod nagar",
+      "website": "",
+      "createdAt": "2026-08-26T10:42:08.823Z",
+      "id": "18bkk2RJqKI"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
