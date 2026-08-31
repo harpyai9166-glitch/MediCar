@@ -1,449 +1,159 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
-import { Link } from "react-router-dom";
-import "./Doctors.css";
+
+// Live fallback data agar backend/json-server connect na ho
+const defaultDoctors = [
+  {
+    id: 1,
+    name: "Dr. Raj Sharma",
+    specialty: "Cardiologist",
+    city: "Alwar",
+    rating: 4.9,
+    experience: "12+ Years",
+    image: "👨‍⚕️",
+    verified: true
+  },
+  {
+    id: 2,
+    name: "Dr. Priya Mehta",
+    specialty: "Neurologist",
+    city: "Jaipur",
+    rating: 4.8,
+    experience: "10+ Years",
+    image: "👩‍⚕️",
+    verified: true
+  },
+  {
+    id: 3,
+    name: "Dr. Amit Solanki",
+    specialty: "Cardiologist",
+    city: "Delhi",
+    rating: 4.7,
+    experience: "8+ Years",
+    image: "👨‍⚕️",
+    verified: true
+  },
+  {
+    id: 4,
+    name: "Dr. Neha Sharma",
+    specialty: "Gynecologist",
+    city: "Alwar",
+    rating: 4.9,
+    experience: "14+ Years",
+    image: "👩‍⚕️",
+    verified: true
+  },
+  {
+    id: 5,
+    name: "Dr. Vikram Singh",
+    specialty: "Orthopedic",
+    city: "Jaipur",
+    rating: 4.6,
+    experience: "9+ Years",
+    image: "👨‍⚕️",
+    verified: true
+  },
+  {
+    id: 6,
+    name: "Dr. Pooja Verma",
+    specialty: "General Physician",
+    city: "Delhi",
+    rating: 4.8,
+    experience: "7+ Years",
+    image: "👩‍⚕️",
+    verified: true
+  }
+];
 
 function Doctors() {
-  const [doctors, setDoctors] = useState([]);
-  const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  // ==============================
-  // FETCH DOCTORS
-  // ==============================
+  const [doctors, setDoctors] = useState(defaultDoctors);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    fetchDoctors();
+    // API try karega, agar fail hua toh defaultDoctors hi rahenge
+    axios
+      .get("http://localhost:5000/doctors")
+      .then((res) => {
+        if (res.data && res.data.length > 0) {
+          setDoctors(res.data);
+        }
+      })
+      .catch(() => {
+        setDoctors(defaultDoctors);
+      });
   }, []);
 
-  const fetchDoctors = async () => {
-    try {
-      const response = await axios.get(
-        "http://localhost:5000/doctors"
-      );
-
-      setDoctors(response.data);
-      setError("");
-    } catch (err) {
-      console.error("Doctors Error:", err);
-      setError("Doctors data load nahi ho paya.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // ==============================
-  // SEARCH FILTER
-  // ==============================
-
-  const filteredDoctors = doctors.filter((doctor) => {
-    const searchText = search.toLowerCase().trim();
-
-    return (
-      doctor.name?.toLowerCase().includes(searchText) ||
-      doctor.specialty?.toLowerCase().includes(searchText) ||
-      doctor.hospital?.toLowerCase().includes(searchText) ||
-      doctor.city?.toLowerCase().includes(searchText) ||
-      doctor.state?.toLowerCase().includes(searchText)
-    );
-  });
-
-  // ==============================
-  // LOADING
-  // ==============================
-
-  if (loading) {
-    return (
-      <div className="doctor-message">
-        <div className="loading-spinner"></div>
-
-        <h3>Loading Doctors...</h3>
-
-        <p>Please wait a moment.</p>
-      </div>
-    );
-  }
-
-  // ==============================
-  // ERROR
-  // ==============================
-
-  if (error) {
-    return (
-      <div className="doctor-message">
-        <div className="message-icon">
-          ⚠️
-        </div>
-
-        <h3>Something went wrong</h3>
-
-        <p>{error}</p>
-
-        <button
-          className="retry-btn"
-          onClick={fetchDoctors}
-        >
-          Try Again
-        </button>
-      </div>
-    );
-  }
+  const filteredDoctors = doctors.filter((doc) =>
+    doc.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    doc.specialty.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (doc.city && doc.city.toLowerCase().includes(searchTerm.toLowerCase()))
+  );
 
   return (
-    <div className="doctors-page">
+    <div style={{ maxWidth: "1200px", margin: "40px auto", padding: "0 20px" }}>
+      {/* Header */}
+      <div style={{ textAlign: "center", marginBottom: "35px" }}>
+        <span style={{ background: "#ccfbf1", color: "#0f766e", padding: "6px 14px", borderRadius: "20px", fontSize: "13px", fontWeight: "600" }}>
+          👨‍⚕️ Trusted Healthcare Professionals
+        </span>
+        <h1 style={{ color: "#134e4a", fontSize: "36px", margin: "15px 0 10px 0" }}>
+          Find the Right <span style={{ color: "#0f766e" }}>Doctor for You</span>
+        </h1>
+        <p style={{ color: "#64748b" }}>
+          Find experienced doctors by specialty, hospital or city.
+        </p>
 
-      {/* =========================================
-          HERO SECTION
-      ========================================= */}
-
-      <section className="doctors-hero">
-
-        <div className="hero-circle hero-circle-one"></div>
-        <div className="hero-circle hero-circle-two"></div>
-
-        <div className="doctors-hero-content">
-
-          <span className="doctors-badge">
-            👨‍⚕️ Trusted Healthcare Professionals
-          </span>
-
-          <h1>
-            Find the Right
-            <span> Doctor for You</span>
-          </h1>
-
-          <p>
-            Find experienced doctors by specialty,
-            hospital or city and choose the right
-            healthcare professional for your needs.
-          </p>
-
-          {/* =================================
-              SEARCH BOX
-          ================================= */}
-
-          <div className="doctor-search">
-
-            <span className="search-icon">
-              🔍
-            </span>
-
-            <input
-              type="text"
-              placeholder="Search doctor, specialty, hospital or city..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-
-            {search && (
-              <button
-                className="clear-search"
-                onClick={() => setSearch("")}
-              >
-                ✕
-              </button>
-            )}
-
-            <span className="search-count">
-              {filteredDoctors.length}
-            </span>
-
-          </div>
-
-          <div className="search-result">
-
-            {search ? (
-              <>
-                <strong>
-                  {filteredDoctors.length}
-                </strong>{" "}
-                doctor
-                {filteredDoctors.length !== 1
-                  ? "s"
-                  : ""}{" "}
-                found
-              </>
-            ) : (
-              <>
-                <strong>
-                  {doctors.length}
-                </strong>{" "}
-                doctors available
-              </>
-            )}
-
-          </div>
-
+        {/* Search Bar */}
+        <div style={{ maxWidth: "550px", margin: "25px auto 0 auto", position: "relative" }}>
+          <input
+            type="text"
+            placeholder="Search doctor, specialty, or city..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            style={{
+              width: "100%",
+              padding: "14px 20px",
+              borderRadius: "30px",
+              border: "1.5px solid #ccfbf1",
+              outline: "none",
+              fontSize: "15px",
+              boxShadow: "0 4px 15px rgba(15, 118, 110, 0.08)",
+              boxSizing: "border-box"
+            }}
+          />
         </div>
-
-      </section>
-
-
-      {/* =========================================
-          DOCTORS SECTION
-      ========================================= */}
-
-      <section className="doctors-section">
-
-        {/* SECTION HEADING */}
-
-        <div className="doctors-heading">
-
-          <div>
-
-            <span className="section-label">
-              OUR DOCTORS
-            </span>
-
-            <h2>
-              Meet Our Experienced
-              <span> Doctors</span>
-            </h2>
-
-          </div>
-
-          <div className="doctor-total">
-
-            <strong>
-              {filteredDoctors.length}
-            </strong>
-
-            <span>
-              Doctors Found
-            </span>
-
-          </div>
-
-        </div>
-
-
-        {/* =========================================
-            DOCTORS GRID
-        ========================================= */}
-
-        <div className="doctors-grid">
-
-          {filteredDoctors.length > 0 ? (
-
-            filteredDoctors.map((doctor) => (
-
-              <div
-                className="doctor-card"
-                key={doctor.id}
-              >
-
-                {/* CARD TOP */}
-
-                <div className="card-top">
-
-                  <div className="doctor-avatar">
-                    👨‍⚕️
-                  </div>
-
-                  <span className="verified">
-                    ✓ Verified
-                  </span>
-
-                </div>
-
-
-                {/* DOCTOR NAME */}
-
-                <h3>
-                  {doctor.name}
-                </h3>
-
-
-                {/* SPECIALTY */}
-
-                <span className="specialty">
-                  🩺{" "}
-                  {doctor.specialty ||
-                    "General Physician"}
-                </span>
-
-
-                {/* RATING */}
-
-                <div className="rating">
-
-                  <span>
-                    ★★★★★
-                  </span>
-
-                  <strong>
-                    {doctor.rating || "4.5"}
-                  </strong>
-
-                  <small>
-                    Excellent
-                  </small>
-
-                </div>
-
-
-                {/* DOCTOR DETAILS */}
-
-                <div className="doctor-details">
-
-                  {/* Experience */}
-
-                  <div className="detail">
-
-                    <span>
-                      💼
-                    </span>
-
-                    <div>
-
-                      <small>
-                        Experience
-                      </small>
-
-                      <strong>
-                        {doctor.experience || 0} Years
-                      </strong>
-
-                    </div>
-
-                  </div>
-
-
-                  {/* Hospital */}
-
-                  <div className="detail">
-
-                    <span>
-                      🏥
-                    </span>
-
-                    <div>
-
-                      <small>
-                        Hospital
-                      </small>
-
-                      <strong>
-                        {doctor.hospital ||
-                          "Hospital"}
-                      </strong>
-
-                    </div>
-
-                  </div>
-
-
-                  {/* Location */}
-
-                  <div className="detail">
-
-                    <span>
-                      📍
-                    </span>
-
-                    <div>
-
-                      <small>
-                        Location
-                      </small>
-
-                      <strong>
-                        {doctor.city ||
-                          doctor.state ||
-                          "India"}
-                      </strong>
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-
-                {/* =================================
-                    CARD FOOTER
-                ================================= */}
-
-                <div className="doctor-footer">
-
-                  <div className="fee">
-
-                    <small>
-                      Consultation Fee
-                    </small>
-
-                    <strong>
-                      ₹
-                      {doctor.consultationFee ||
-                        500}
-                    </strong>
-
-                  </div>
-
-
-                  {/* BOOK APPOINTMENT */}
-
-                  <Link
-                    to={`/appointment?hospital=${encodeURIComponent(
-                      doctor.hospital || ""
-                    )}&doctor=${encodeURIComponent(
-                      doctor.name || ""
-                    )}`}
-                    className="appointment-button"
-                  >
-                    Book Appointment
-
-                    <span>
-                      →
-                    </span>
-
-                  </Link>
-
-                </div>
-
-              </div>
-
-            ))
-
-          ) : (
-
-            /* =================================
-               NO RESULT
-            ================================= */
-
-            <div className="no-result">
-
-              <div className="no-result-icon">
-                🔍
-              </div>
-
-              <h2>
-                No Doctors Found
-              </h2>
-
-              <p>
-                No doctor found for{" "}
-                <strong>
-                  "{search}"
-                </strong>
-              </p>
-
-              <button
-                className="clear-result"
-                onClick={() => setSearch("")}
-              >
-                Show All Doctors
-              </button>
-
+      </div>
+
+      {/* Grid */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "20px" }}>
+        {filteredDoctors.map((doc) => (
+          <div
+            key={doc.id}
+            style={{
+              background: "#ffffff",
+              border: "1px solid #e2e8f0",
+              borderRadius: "16px",
+              padding: "20px",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.04)",
+              display: "flex",
+              alignItems: "center",
+              gap: "15px"
+            }}
+          >
+            <div style={{ fontSize: "40px", background: "#f0fdfa", padding: "10px", borderRadius: "12px" }}>
+              {doc.image || "👨‍⚕️"}
             </div>
-
-          )}
-
-        </div>
-
-      </section>
-
+            <div>
+              <h3 style={{ margin: "0 0 4px 0", color: "#134e4a", fontSize: "17px" }}>{doc.name}</h3>
+              <p style={{ margin: "0", color: "#0f766e", fontWeight: "600", fontSize: "14px" }}>{doc.specialty}</p>
+              <p style={{ margin: "4px 0 0 0", color: "#64748b", fontSize: "13px" }}>📍 {doc.city || "Alwar"}</p>
+              <div style={{ marginTop: "6px", fontSize: "13px", color: "#f59e0b", fontWeight: "600" }}>
+                ⭐ {doc.rating} <span style={{ color: "#94a3b8", fontWeight: "normal" }}>({doc.experience || "Verified"})</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
