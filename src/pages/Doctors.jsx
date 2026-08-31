@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
+import axios from "axios";
 import { Link } from "react-router-dom";
-import { getDoctors } from "../services/api";
 import "./Doctors.css";
 
 function Doctors() {
@@ -13,45 +13,32 @@ function Doctors() {
   // FETCH DOCTORS
   // ==============================
 
+  useEffect(() => {
+    fetchDoctors();
+  }, []);
+
   const fetchDoctors = async () => {
     try {
-      setLoading(true);
-      setError("");
-
-      const data = await getDoctors();
-
-      if (!Array.isArray(data)) {
-        throw new Error("Doctors data is not an array");
-      }
-
-      setDoctors(data);
-    } catch (error) {
-      console.error("Doctors API Error:", error);
-
-      setDoctors([]);
-
-      setError(
-        "Doctors data load nahi ho paya. Please make sure JSON Server is running."
+      const response = await axios.get(
+        "http://localhost:5000/doctors"
       );
+
+      setDoctors(response.data);
+      setError("");
+    } catch (err) {
+      console.error("Doctors Error:", err);
+      setError("Doctors data load nahi ho paya.");
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => {
-    fetchDoctors();
-  }, []);
-
   // ==============================
-  // SEARCH
+  // SEARCH FILTER
   // ==============================
-
-  const searchText = search.toLowerCase().trim();
 
   const filteredDoctors = doctors.filter((doctor) => {
-    if (!searchText) {
-      return true;
-    }
+    const searchText = search.toLowerCase().trim();
 
     return (
       doctor.name?.toLowerCase().includes(searchText) ||
@@ -85,7 +72,9 @@ function Doctors() {
   if (error) {
     return (
       <div className="doctor-message">
-        <div className="message-icon">⚠️</div>
+        <div className="message-icon">
+          ⚠️
+        </div>
 
         <h3>Something went wrong</h3>
 
@@ -95,12 +84,8 @@ function Doctors() {
           className="retry-btn"
           onClick={fetchDoctors}
         >
-          🔄 Try Again
+          Try Again
         </button>
-
-        <p className="server-help">
-          JSON Server should be running on port 5000.
-        </p>
       </div>
     );
   }
@@ -108,9 +93,9 @@ function Doctors() {
   return (
     <div className="doctors-page">
 
-      {/* ==============================
-          HERO
-      ============================== */}
+      {/* =========================================
+          HERO SECTION
+      ========================================= */}
 
       <section className="doctors-hero">
 
@@ -134,7 +119,9 @@ function Doctors() {
             healthcare professional for your needs.
           </p>
 
-          {/* SEARCH */}
+          {/* =================================
+              SEARCH BOX
+          ================================= */}
 
           <div className="doctor-search">
 
@@ -151,7 +138,6 @@ function Doctors() {
 
             {search && (
               <button
-                type="button"
                 className="clear-search"
                 onClick={() => setSearch("")}
               >
@@ -173,11 +159,16 @@ function Doctors() {
                   {filteredDoctors.length}
                 </strong>{" "}
                 doctor
-                {filteredDoctors.length !== 1 ? "s" : ""} found
+                {filteredDoctors.length !== 1
+                  ? "s"
+                  : ""}{" "}
+                found
               </>
             ) : (
               <>
-                <strong>{doctors.length}</strong>{" "}
+                <strong>
+                  {doctors.length}
+                </strong>{" "}
                 doctors available
               </>
             )}
@@ -185,17 +176,22 @@ function Doctors() {
           </div>
 
         </div>
+
       </section>
 
-      {/* ==============================
-          DOCTORS
-      ============================== */}
+
+      {/* =========================================
+          DOCTORS SECTION
+      ========================================= */}
 
       <section className="doctors-section">
+
+        {/* SECTION HEADING */}
 
         <div className="doctors-heading">
 
           <div>
+
             <span className="section-label">
               OUR DOCTORS
             </span>
@@ -204,21 +200,27 @@ function Doctors() {
               Meet Our Experienced
               <span> Doctors</span>
             </h2>
+
           </div>
 
           <div className="doctor-total">
+
             <strong>
               {filteredDoctors.length}
             </strong>
 
-            <span>Doctors Found</span>
+            <span>
+              Doctors Found
+            </span>
+
           </div>
 
         </div>
 
-        {/* ==============================
-            GRID
-        ============================== */}
+
+        {/* =========================================
+            DOCTORS GRID
+        ========================================= */}
 
         <div className="doctors-grid">
 
@@ -231,7 +233,7 @@ function Doctors() {
                 key={doctor.id}
               >
 
-                {/* TOP */}
+                {/* CARD TOP */}
 
                 <div className="card-top">
 
@@ -245,17 +247,22 @@ function Doctors() {
 
                 </div>
 
-                {/* NAME */}
+
+                {/* DOCTOR NAME */}
 
                 <h3>
-                  {doctor.name || "Doctor"}
+                  {doctor.name}
                 </h3>
+
 
                 {/* SPECIALTY */}
 
                 <span className="specialty">
-                  🩺 {doctor.specialty || "General Physician"}
+                  🩺{" "}
+                  {doctor.specialty ||
+                    "General Physician"}
                 </span>
+
 
                 {/* RATING */}
 
@@ -275,57 +282,88 @@ function Doctors() {
 
                 </div>
 
-                {/* DETAILS */}
+
+                {/* DOCTOR DETAILS */}
 
                 <div className="doctor-details">
 
+                  {/* Experience */}
+
                   <div className="detail">
 
-                    <span>💼</span>
+                    <span>
+                      💼
+                    </span>
 
                     <div>
-                      <small>Experience</small>
+
+                      <small>
+                        Experience
+                      </small>
 
                       <strong>
                         {doctor.experience || 0} Years
                       </strong>
+
                     </div>
 
                   </div>
 
+
+                  {/* Hospital */}
+
                   <div className="detail">
 
-                    <span>🏥</span>
+                    <span>
+                      🏥
+                    </span>
 
                     <div>
-                      <small>Hospital</small>
+
+                      <small>
+                        Hospital
+                      </small>
 
                       <strong>
-                        {doctor.hospital || "Hospital"}
+                        {doctor.hospital ||
+                          "Hospital"}
                       </strong>
+
                     </div>
 
                   </div>
 
+
+                  {/* Location */}
+
                   <div className="detail">
 
-                    <span>📍</span>
+                    <span>
+                      📍
+                    </span>
 
                     <div>
-                      <small>Location</small>
+
+                      <small>
+                        Location
+                      </small>
 
                       <strong>
                         {doctor.city ||
                           doctor.state ||
                           "India"}
                       </strong>
+
                     </div>
 
                   </div>
 
                 </div>
 
-                {/* FOOTER */}
+
+                {/* =================================
+                    CARD FOOTER
+                ================================= */}
 
                 <div className="doctor-footer">
 
@@ -336,10 +374,15 @@ function Doctors() {
                     </small>
 
                     <strong>
-                      ₹{doctor.consultationFee ?? 500}
+                      ₹
+                      {doctor.consultationFee ||
+                        500}
                     </strong>
 
                   </div>
+
+
+                  {/* BOOK APPOINTMENT */}
 
                   <Link
                     to={`/appointment?hospital=${encodeURIComponent(
@@ -350,7 +393,11 @@ function Doctors() {
                     className="appointment-button"
                   >
                     Book Appointment
-                    <span>→</span>
+
+                    <span>
+                      →
+                    </span>
+
                   </Link>
 
                 </div>
@@ -360,6 +407,10 @@ function Doctors() {
             ))
 
           ) : (
+
+            /* =================================
+               NO RESULT
+            ================================= */
 
             <div className="no-result">
 
@@ -373,7 +424,9 @@ function Doctors() {
 
               <p>
                 No doctor found for{" "}
-                <strong>"{search}"</strong>
+                <strong>
+                  "{search}"
+                </strong>
               </p>
 
               <button
