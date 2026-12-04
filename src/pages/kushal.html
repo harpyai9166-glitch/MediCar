@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MediCare - Project Documentation (Single Page)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 8mm 10mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    body {
+      font-size: 8.5px;
+      line-height: 1.25;
+      color: #1e293b;
+      background: #fff;
+    }
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      border-bottom: 1.5px solid #0f766e;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 15px;
+      color: #0f766e;
+      font-weight: 800;
+    }
+    .subtitle {
+      font-size: 9.5px;
+      color: #475569;
+      font-style: italic;
+    }
+    .tagline {
+      font-size: 8px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+    }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 5px 7px;
+    }
+    .card-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0f766e;
+      margin-bottom: 3px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 1px;
+    }
+    ul {
+      padding-left: 12px;
+    }
+    li {
+      margin-bottom: 1.5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 2px 4px;
+      text-align: left;
+      font-size: 8px;
+    }
+    th {
+      background: #e2e8f0;
+      font-weight: 600;
+    }
+    code {
+      background: #e2e8f0;
+      padding: 1px 3px;
+      border-radius: 2px;
+      font-family: monospace;
+      font-size: 7.5px;
+    }
+    .full-width {
+      grid-column: span 2;
+    }
+    .download-btn {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: #0f766e;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    @media print {
+      .download-btn {
+        display: none;
+      }
+      body {
+        background: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="download-btn" onclick="window.print()">📥 Save as 1-Page PDF</button>
+
+  <div class="container">
+    <header>
+      <h1>MediCare – Hospital & Doctor Marketplace</h1>
+      <div class="subtitle">Executive Project Documentation</div>
+      <div class="tagline">React-based platform for browsing healthcare services, booking appointments, and managing providers.</div>
+    </header>
+
+    <div class="grid">
+      <!-- 1 & 2. Overview & Objectives -->
+      <div class="card">
+        <div class="card-title">1. Project Overview & Objectives</div>
+        <p>MediCare is a single-page healthcare portal built with React and a mock JSON-Server REST API.</p>
+        <ul>
+          <li><strong>Discovery:</strong> Filter and view doctors/hospitals dynamically.</li>
+          <li><strong>Appointments:</strong> Interactive booking and real-time management.</li>
+          <li><strong>Auth:</strong> Role-based profile management with dynamic state.</li>
+          <li><strong>Performance:</strong> Fast lightweight UI bundled via Vite.</li>
+        </ul>
+      </div>
+
+      <!-- 3. Tech Stack -->
+      <div class="card">
+        <div class="card-title">2. Technology Stack</div>
+        <table>
+          <tr><th>Layer</th><th>Technologies Used</th></tr>
+          <tr><td>Frontend</td><td>React 19, React DOM, JSX</td></tr>
+          <tr><td>Routing & HTTP</td><td>React Router DOM, Axios</td></tr>
+          <tr><td>Build & Bundler</td><td>Vite, Oxlint</td></tr>
+          <tr><td>Backend & Mock DB</td><td>Node.js, JSON-Server, <code>src/data/db.json</code></td></tr>
+          <tr><td>Deployment</td><td>GitHub Pages, Git Version Control</td></tr>
+        </table>
+      </div>
+
+      <!-- 4 & 5. Key Routes & Pages -->
+      <div class="card">
+        <div class="card-title">3. Application Routes & Pages</div>
+        <table>
+          <tr><th>Route</th><th>Component</th><th>Purpose</th></tr>
+          <tr><td><code>/</code></td><td>Home</td><td>Hero section, highlights & quick search</td></tr>
+          <tr><td><code>/hospitals</code></td><td>Hospitals</td><td>Listings with category & location tags</td></tr>
+          <tr><td><code>/doctors</code></td><td>Doctors</td><td>3-column grid with specialties & badges</td></tr>
+          <tr><td><code>/appointment</code></td><td>Appointment</td><td>Booking submission form</td></tr>
+          <tr><td><code>/appointments</code></td><td>Appointments</td><td>Manage, view, and cancel bookings</td></tr>
+          <tr><td><code>/profile</code></td><td>Profile</td><td>User info cards & dynamic edit modal</td></tr>
+        </table>
+      </div>
+
+      <!-- 6 & 7. Data Models & API Endpoints -->
+      <div class="card">
+        <div class="card-title">4. REST API & Data Schema</div>
+        <p><strong>Base API URL:</strong> <code>http://localhost:5000</code></p>
+        <ul>
+          <li><code>GET /hospitals</code>: <code>id, name, location, state, rating, type, fee</code></li>
+          <li><code>GET /doctors</code>: <code>id, name, specialty, rating, experience, verified</code></li>
+          <li><code>GET/POST /appointments</code>: <code>id, name, doctor, hospital, date, msg</code></li>
+          <li><code>GET/POST /registrations</code>: <code>id, businessName, email, mobile, role</code></li>
+        </ul>
+      </div>
+
+      <!-- 8 & 9. Setup & Run Instructions -->
+      <div class="card">
+        <div class="card-title">5. Quick Installation & Execution</div>
+        <ul>
+          <li><strong>Install:</strong> <code>npm install</code></li>
+          <li><strong>Terminal 1 (Backend API):</strong> <code>npm run server</code> (Port 5000)</li>
+          <li><strong>Terminal 2 (Frontend Client):</strong> <code>npm run dev</code> (Port 5173)</li>
+          <li><strong>Deploy to GitHub:</strong> <code>npm run deploy</code></li>
+        </ul>
+      </div>
+
+      <!-- 10. Troubleshooting & Security -->
+      <div class="card">
+        <div class="card-title">6. Security & Troubleshooting</div>
+        <ul>
+          <li><strong>Port 5000 in use:</strong> <code>netstat -ano | findstr :5000</code> & kill task.</li>
+          <li><strong>API Fallback:</strong> Hardcoded safe fallbacks ensure zero crashes if server drops.</li>
+          <li><strong>Production Note:</strong> Future scope includes bcrypt password hashing & JWT auth.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

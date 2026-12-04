@@ -1,0 +1,42 @@
+{
+  "hospitals": [
+    {
+      "id": 1,
+      "name": "CityCare Multispeciality Hospital",
+      "location": "Jaipur, Rajasthan",
+      "rating": 4.8,
+      "reviews": 245,
+      "type": "Multispeciality",
+      "consultationFee": 500
+    },
+    {
+      "id": 2,
+      "name": "Apollo Health Center",
+      "location": "Jaipur, Rajasthan",
+      "rating": 4.7,
+      "reviews": 189,
+      "type": "Multispeciality",
+      "consultationFee": 600
+    }
+  ],
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Dr. Raj Sharma",
+      "specialty": "Cardiologist",
+      "experience": 15,
+      "hospital": "CityCare Multispeciality Hospital",
+      "rating": 4.9,
+      "consultationFee": 800
+    },
+    {
+      "id": 2,
+      "name": "Dr. Priya Mehta",
+      "specialty": "Neurologist",
+      "experience": 12,
+      "hospital": "Apollo Health Center",
+      "rating": 4.8,
+      "consultationFee": 700
+    }
+  ]
+}
