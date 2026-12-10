@@ -1,6 +1,8 @@
+
 import axios from "axios";
 
-const API_URL = "http://localhost:5000";
+// LIVE BACKEND URL
+const API_URL = "https://medicar-ndqa.onrender.com";
 
 // ==============================
 // HOSPITALS
